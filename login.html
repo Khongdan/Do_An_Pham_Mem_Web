@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đăng nhập - MovieHub</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<div class="auth-page">
+    <div class="auth-box">
+        <a href="index.html" class="navbar__logo auth-logo">Movie<span>Hub</span></a>
+        <h1>Đăng nhập</h1>
+        <p class="auth-sub">Chào mừng bạn quay trở lại!</p>
+
+        <form id="loginForm" novalidate>
+            <div class="form-group">
+                <label for="username">Tên đăng nhập</label>
+                <input type="text" id="username" name="username" autocomplete="username" required>
+                <p class="form-error" id="usernameError"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+                <p class="form-error" id="passwordError"></p>
+            </div>
+
+            <p class="form-error" id="loginError"></p>
+
+            <button type="submit" class="btn btn--primary btn--block" id="loginSubmitBtn">Đăng nhập</button>
+        </form>
+
+        <p class="auth-switch">Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a></p>
+    </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

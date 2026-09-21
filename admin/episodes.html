@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản lý tập phim - Admin MovieHub</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-layout">
+    <aside class="admin-sidebar" id="adminSidebarMount" data-active="episodes"></aside>
+
+    <main class="admin-main">
+        <div class="admin-guard" id="adminGuard" style="display:none;">
+            <p>Bạn không có quyền truy cập trang quản trị.</p>
+            <a href="../login.html" class="btn btn--primary">Đăng nhập bằng tài khoản Admin</a>
+        </div>
+
+        <div id="pageContent" style="display:none;">
+            <header class="admin-header">
+                <h1>Quản lý tập phim</h1>
+                <p class="admin-header__sub">Chọn một phim bộ để quản lý danh sách tập</p>
+            </header>
+
+            <!-- Bước 1: chọn phim -->
+            <div class="admin-toolbar">
+                <select id="seriesSelect" style="min-width:320px; padding:10px 14px; background-color:#1f1f1f; border:1px solid var(--border-color); border-radius:6px; color:#fff;">
+                    <option value="">-- Chọn phim bộ --</option>
+                </select>
+                <button class="btn btn--primary" id="addEpisodeBtn" style="display:none;">+ Thêm tập mới</button>
+            </div>
+
+            <p class="loading-text" id="noSeriesSelected">Vui lòng chọn một phim bộ ở trên để xem danh sách tập.</p>
+
+            <div class="admin-panel admin-table-wrap" id="episodeTableWrap" style="display:none;">
+                <table class="admin-table">
+                    <thead>
+                        <tr><th>Tập số</th><th>Tên tập</th><th>Video URL</th><th>Thời lượng (phút)</th><th>Hành động</th></tr>
+                    </thead>
+                    <tbody id="episodeTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="modal-overlay" id="formModal">
+    <div class="modal-box">
+        <h3 id="formModalTitle">Thêm tập mới</h3>
+        <form id="itemForm">
+            <input type="hidden" id="episodeId">
+            <div class="form-group">
+                <label for="episodeNumber">Số tập *</label>
+                <input type="number" id="episodeNumber" min="1" required>
+            </div>
+            <div class="form-group">
+                <label for="episodeTitle">Tên tập</label>
+                <input type="text" id="episodeTitle">
+            </div>
+            <div class="form-group">
+                <label for="episodeVideoUrl">Video URL *</label>
+                <input type="text" id="episodeVideoUrl" placeholder="assets/videos/series/{movie_id}/ep-1.mp4" required>
+                <input type="file" id="episodeVideoFile" accept=".mp4,.webm">
+                <span class="upload-status" id="episodeVideoStatus"></span>
+            </div>
+            <div class="form-group">
+                <label for="episodeDuration">Thời lượng (phút)</label>
+                <input type="number" id="episodeDuration" min="0">
+            </div>
+            <p class="form-error" id="formError"></p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn--ghost" id="cancelFormBtn">Hủy</button>
+                <button type="submit" class="btn btn--primary">Lưu</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+        <h3>Xóa tập phim?</h3>
+        <p>Hành động này không thể hoàn tác. Bạn có chắc chắn?</p>
+        <div class="modal-actions">
+            <button class="btn btn--ghost" id="cancelDeleteBtn">Hủy</button>
+            <button class="btn btn--primary" id="confirmDeleteBtn">Xóa</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script src="../js/admin-sidebar.js"></script>
+<script src="../js/admin-episodes.js"></script>
+</body>
+</html>

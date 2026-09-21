@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản lý phim - Admin MovieHub</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-layout">
+    <aside class="admin-sidebar">
+        <a href="../index.html" class="navbar__logo admin-logo">Movie<span>Hub</span></a>
+        <p class="admin-sidebar__tag">ADMIN PANEL</p>
+        <nav class="admin-nav">
+            <a href="index.html">📊 Dashboard</a>
+            <a href="movies.html" class="active">🎬 Quản lý phim</a>
+            <a href="genres.html">🏷️ Thể loại</a>
+            <a href="actors.html">🎭 Diễn viên</a>
+            <a href="directors.html">🎥 Đạo diễn</a>
+            <a href="episodes.html">📺 Tập phim</a>
+            <a href="users.html">👤 Người dùng</a>
+            <a href="comments.html">💬 Bình luận</a>
+        </nav>
+        <button class="btn btn--outline btn--block" id="adminLogoutBtn">Đăng xuất</button>
+    </aside>
+
+    <main class="admin-main">
+        <div class="admin-guard" id="adminGuard" style="display:none;">
+            <p>Bạn không có quyền truy cập trang quản trị.</p>
+            <a href="../login.html" class="btn btn--primary">Đăng nhập bằng tài khoản Admin</a>
+        </div>
+
+        <div id="moviesAdminContent" style="display:none;">
+            <header class="admin-header">
+                <h1>Quản lý phim</h1>
+                <p class="admin-header__sub">Thêm, sửa, xóa phim trong hệ thống</p>
+            </header>
+
+            <div class="admin-toolbar">
+                <input type="text" id="movieSearchInput" placeholder="Tìm theo tên phim...">
+                <button class="btn btn--primary" id="addMovieBtn">+ Thêm phim mới</button>
+            </div>
+
+            <div class="admin-panel admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Poster</th>
+                            <th>Tên phim</th>
+                            <th>Năm</th>
+                            <th>Loại</th>
+                            <th>Đạo diễn</th>
+                            <th>Lượt xem</th>
+                            <th>Trạng thái</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="moviesTableBody">
+                        <tr><td colspan="8" class="loading-text">Đang tải...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="adminPagination"></div>
+        </div>
+    </main>
+</div>
+
+<!-- ===================== MODAL THÊM/SỬA PHIM ===================== -->
+<div class="modal-overlay admin-modal" id="movieModal">
+    <div class="modal-box">
+        <h3 id="movieModalTitle">Thêm phim mới</h3>
+        <form id="movieForm">
+            <input type="hidden" id="movieId">
+
+            <div class="admin-form-grid">
+                <div class="form-group">
+                    <label for="movieTitle">Tên phim *</label>
+                    <input type="text" id="movieTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="movieOriginalTitle">Tên gốc</label>
+                    <input type="text" id="movieOriginalTitle">
+                </div>
+
+                <div class="form-group form-group--full">
+                    <label for="movieDescription">Mô tả</label>
+                    <textarea id="movieDescription" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="movieYear">Năm phát hành *</label>
+                    <input type="number" id="movieYear" min="1900" max="2100" required>
+                </div>
+                <div class="form-group">
+                    <label for="movieDuration">Thời lượng (phút)</label>
+                    <input type="number" id="movieDuration" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="movieCountry">Quốc gia</label>
+                    <input type="text" id="movieCountry">
+                </div>
+                <div class="form-group">
+                    <label for="movieDirector">Đạo diễn</label>
+                    <select id="movieDirector"><option value="">-- Chọn đạo diễn --</option></select>
+                </div>
+
+                <div class="form-group">
+                    <label for="moviePoster">Poster</label>
+                    <input type="text" id="moviePoster" placeholder="assets/images/posters/poster1.jpg">
+                    <input type="file" id="moviePosterFile" accept=".jpg,.jpeg,.png,.webp">
+                    <span class="upload-status" id="moviePosterStatus"></span>
+                </div>
+                <div class="form-group">
+                    <label for="movieBanner">Banner</label>
+                    <input type="text" id="movieBanner" placeholder="assets/images/banners/banner1.jpg">
+                    <input type="file" id="movieBannerFile" accept=".jpg,.jpeg,.png,.webp">
+                    <span class="upload-status" id="movieBannerStatus"></span>
+                </div>
+
+                <div class="form-group form-group--full">
+                    <label for="movieTrailer">Trailer URL (YouTube embed)</label>
+                    <input type="text" id="movieTrailer" placeholder="https://www.youtube.com/embed/...">
+                </div>
+
+                <div class="form-group form-group--full" id="movieVideoGroup">
+                    <label for="movieVideoUrl">Video phim (chỉ dùng cho Phim lẻ)</label>
+                    <input type="text" id="movieVideoUrl" placeholder="assets/videos/movies/movie-1.mp4">
+                    <input type="file" id="movieVideoFile" accept=".mp4,.webm">
+                    <span class="upload-status" id="movieVideoStatus"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="movieType">Loại phim</label>
+                    <select id="movieType">
+                        <option value="movie">Phim lẻ</option>
+                        <option value="series">Phim bộ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="movieStatus">Trạng thái</label>
+                    <select id="movieStatus">
+                        <option value="active">Hiển thị</option>
+                        <option value="inactive">Ẩn</option>
+                    </select>
+                </div>
+
+                <div class="form-group form-group--full">
+                    <label>Thể loại</label>
+                    <div class="checkbox-list" id="genreCheckboxList"></div>
+                </div>
+
+                <div class="form-group form-group--full">
+                    <label>Diễn viên</label>
+                    <div class="checkbox-list" id="actorCheckboxList"></div>
+                </div>
+            </div>
+
+            <p class="form-error" id="movieFormError"></p>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn--ghost" id="cancelMovieModalBtn">Hủy</button>
+                <button type="submit" class="btn btn--primary" id="saveMovieBtn">Lưu phim</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ===================== MODAL XÁC NHẬN XÓA ===================== -->
+<div class="modal-overlay" id="deleteMovieModal">
+    <div class="modal-box">
+        <h3>Xóa phim?</h3>
+        <p>Toàn bộ tập phim, bình luận, đánh giá và lượt yêu thích liên quan đến phim này sẽ bị xóa vĩnh viễn. Bạn có chắc chắn?</p>
+        <div class="modal-actions">
+            <button class="btn btn--ghost" id="cancelDeleteMovieBtn">Hủy</button>
+            <button class="btn btn--primary" id="confirmDeleteMovieBtn">Xóa phim</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script src="../js/admin-movies.js"></script>
+</body>
+</html>

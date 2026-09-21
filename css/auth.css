@@ -1,0 +1,64 @@
+/* ============================================================
+   AUTH.CSS - Trang login.html / register.html
+   ============================================================ */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background:
+        linear-gradient(rgba(15,15,15,0.85), rgba(15,15,15,0.95)),
+        radial-gradient(circle at top right, rgba(229,9,20,0.15), transparent 50%);
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 40px 36px;
+}
+
+.auth-logo {
+    display: inline-block;
+    font-size: 24px;
+    margin-bottom: 24px;
+}
+
+.auth-box h1 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.auth-sub {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.auth-switch a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.auth-demo {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+#loginSubmitBtn, #registerSubmitBtn {
+    margin-top: 8px;
+}

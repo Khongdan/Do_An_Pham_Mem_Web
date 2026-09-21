@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MovieHub - Xem phim online</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+<!-- ===================== HEADER / NAVBAR ===================== -->
+<header class="site-header">
+    <nav class="navbar" id="navbar">
+        <div class="navbar__left">
+            <button class="navbar__menu-btn" id="menuBtn" aria-label="Mở menu">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="index.html" class="navbar__logo">Movie<span>Hub</span></a>
+        </div>
+
+        <ul class="navbar__links" id="navbarLinks">
+            <li><a href="index.html" class="active">Trang chủ</a></li>
+            <li><a href="movies.html">Phim</a></li>
+            <li><a href="movies.html?type=series">TV Series</a></li>
+            <li><a href="favorites.html">Yêu thích</a></li>
+        </ul>
+
+        <div class="navbar__right">
+            <div class="navbar__search">
+                <input type="text" id="searchInput" placeholder="Tìm phim, diễn viên...">
+                <button id="searchBtn" aria-label="Tìm kiếm">🔍</button>
+                <div class="navbar__search-results" id="searchResults"></div>
+            </div>
+
+            <div class="navbar__auth" id="navbarAuth">
+                <a href="login.html" class="btn btn--outline">Đăng nhập</a>
+                <a href="register.html" class="btn btn--primary">Đăng ký</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- ===================== HERO BANNER ===================== -->
+<section class="hero" id="heroBanner">
+    <div class="hero__slides" id="heroSlides">
+        <!-- Slide được JS render động -->
+        <div class="hero__loading">Đang tải phim nổi bật...</div>
+    </div>
+
+    <button class="hero__nav hero__nav--prev" id="heroPrev" aria-label="Trước">&#10094;</button>
+    <button class="hero__nav hero__nav--next" id="heroNext" aria-label="Sau">&#10095;</button>
+    <div class="hero__dots" id="heroDots"></div>
+</section>
+
+<main>
+    <!-- ===================== PHIM NỔI BẬT ===================== -->
+    <section class="movie-section container">
+        <div class="movie-section__header">
+            <h2>Phim Nổi Bật</h2>
+            <a href="movies.html" class="see-all">Xem tất cả &rarr;</a>
+        </div>
+        <div class="movie-grid" id="featuredGrid">
+            <p class="loading-text">Đang tải...</p>
+        </div>
+    </section>
+
+    <!-- ===================== PHIM MỚI ===================== -->
+    <section class="movie-section container">
+        <div class="movie-section__header">
+            <h2>Phim Mới</h2>
+            <a href="movies.html?sort=newest" class="see-all">Xem tất cả &rarr;</a>
+        </div>
+        <div class="movie-grid" id="newestGrid">
+            <p class="loading-text">Đang tải...</p>
+        </div>
+    </section>
+
+    <!-- ===================== PHIM PHỔ BIẾN ===================== -->
+    <section class="movie-section container">
+        <div class="movie-section__header">
+            <h2>Phim Phổ Biến</h2>
+            <a href="movies.html?sort=popular" class="see-all">Xem tất cả &rarr;</a>
+        </div>
+        <div class="movie-grid" id="popularGrid">
+            <p class="loading-text">Đang tải...</p>
+        </div>
+    </section>
+
+    <!-- ===================== PHIM ĐÁNH GIÁ CAO ===================== -->
+    <section class="movie-section container">
+        <div class="movie-section__header">
+            <h2>Đánh Giá Cao</h2>
+            <a href="movies.html?sort=rating" class="see-all">Xem tất cả &rarr;</a>
+        </div>
+        <div class="movie-grid" id="topRatedGrid">
+            <p class="loading-text">Đang tải...</p>
+        </div>
+    </section>
+
+    <!-- ===================== THỂ LOẠI ===================== -->
+    <section class="genre-section container">
+        <div class="movie-section__header">
+            <h2>Thể Loại</h2>
+        </div>
+        <div class="genre-list" id="genreList">
+            <a href="movies.html?genre=Hành Động" class="genre-chip">Hành Động</a>
+            <a href="movies.html?genre=Tình Cảm" class="genre-chip">Tình Cảm</a>
+            <a href="movies.html?genre=Hài Hước" class="genre-chip">Hài Hước</a>
+            <a href="movies.html?genre=Kinh Dị" class="genre-chip">Kinh Dị</a>
+            <a href="movies.html?genre=Viễn Tưởng" class="genre-chip">Viễn Tưởng</a>
+            <a href="movies.html?genre=Hoạt Hình" class="genre-chip">Hoạt Hình</a>
+            <a href="movies.html?genre=Tâm Lý" class="genre-chip">Tâm Lý</a>
+            <a href="movies.html?genre=Phiêu Lưu" class="genre-chip">Phiêu Lưu</a>
+            <a href="movies.html?genre=Chính Kịch" class="genre-chip">Chính Kịch</a>
+            <a href="movies.html?genre=Hình Sự" class="genre-chip">Hình Sự</a>
+        </div>
+    </section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+    <div class="container footer__grid">
+        <div class="footer__col">
+            <a href="index.html" class="navbar__logo">Movie<span>Hub</span></a>
+            <p>Website xem phim demo - Đồ án môn Lập trình Web.</p>
+        </div>
+        <div class="footer__col">
+            <h4>Khám phá</h4>
+            <ul>
+                <li><a href="movies.html">Phim lẻ</a></li>
+                <li><a href="movies.html?type=series">Phim bộ</a></li>
+                <li><a href="movies.html?sort=popular">Phổ biến</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h4>Tài khoản</h4>
+            <ul>
+                <li><a href="login.html">Đăng nhập</a></li>
+                <li><a href="register.html">Đăng ký</a></li>
+                <li><a href="profile.html">Hồ sơ</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h4>Thông tin</h4>
+            <ul>
+                <li><a href="#">Về MovieHub</a></li>
+                <li><a href="#">Liên hệ</a></li>
+                <li><a href="#">Điều khoản</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer__copy">&copy; 2026 MovieHub. Đồ án sinh viên - không dùng cho mục đích thương mại.</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

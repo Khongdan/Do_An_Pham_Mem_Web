@@ -1,0 +1,391 @@
+/* ============================================================
+   ADMIN.CSS - Layout dùng chung cho toàn bộ trang trong admin/
+   ============================================================ */
+
+.admin-body {
+    background-color: var(--bg-color);
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+.admin-sidebar {
+    width: 240px;
+    min-width: 240px;
+    background-color: #141414;
+    border-right: 1px solid var(--border-color);
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.admin-logo {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.admin-sidebar__tag {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.admin-nav a {
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    transition: all var(--transition);
+}
+
+.admin-nav a:hover {
+    background-color: rgba(255,255,255,0.06);
+    color: var(--text-color);
+}
+
+.admin-nav a.active {
+    background-color: var(--primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+/* ================= MAIN CONTENT ================= */
+.admin-main {
+    flex: 1;
+    padding: 32px 36px;
+    max-width: calc(100% - 240px);
+}
+
+.admin-guard {
+    text-align: center;
+    padding: 100px 20px;
+    color: var(--text-secondary);
+}
+.admin-guard p {
+    margin-bottom: 18px;
+}
+
+.admin-header {
+    margin-bottom: 28px;
+}
+
+.admin-header h1 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.admin-header__sub {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* ================= STAT CARDS ================= */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.admin-stat-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.admin-stat-card__icon {
+    font-size: 26px;
+}
+
+.admin-stat-card__value {
+    display: block;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.admin-stat-card__label {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+/* ================= PANELS ================= */
+.admin-panel {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin-bottom: 24px;
+}
+
+.admin-panel h2 {
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.admin-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* ================= BAR CHART (tự xây bằng CSS, không dùng Chart.js) ================= */
+.bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bar-chart__row {
+    display: grid;
+    grid-template-columns: 140px 1fr 60px;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.bar-chart__label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-secondary);
+}
+
+.bar-chart__track {
+    height: 10px;
+    background-color: #262626;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.bar-chart__fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #ff5b60);
+    border-radius: 6px;
+    transition: width 0.6s ease;
+}
+
+.bar-chart__value {
+    text-align: right;
+    color: var(--text-secondary);
+}
+
+/* ================= MINI LIST ================= */
+.admin-mini-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-mini-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.admin-mini-list img {
+    width: 32px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.admin-mini-list .mini-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.admin-mini-list__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-mini-list__sub {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* ================= TABLE ================= */
+.admin-table-wrap {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.admin-table th, .admin-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.admin-table th {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-table img {
+    width: 42px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.admin-table tr:hover {
+    background-color: rgba(255,255,255,0.03);
+}
+
+.status-badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.status-badge--active { background-color: rgba(46,204,113,0.15); color: #2ecc71; }
+.status-badge--inactive { background-color: rgba(255,255,255,0.1); color: var(--text-secondary); }
+
+.table-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.table-actions button {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background-color: rgba(255,255,255,0.06);
+    font-size: 13px;
+    transition: all var(--transition);
+}
+.table-actions button:hover {
+    background-color: var(--primary);
+    color: #fff;
+}
+
+/* ================= ADMIN TOOLBAR ================= */
+.admin-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.admin-toolbar input[type="text"] {
+    padding: 10px 14px;
+    background-color: #1f1f1f;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-color);
+    font-size: 14px;
+    width: 260px;
+}
+
+/* ================= ADMIN MODAL / FORM ================= */
+.admin-modal .modal-box {
+    max-width: 640px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+}
+
+.admin-form-grid .form-group--full {
+    grid-column: 1 / -1;
+}
+
+.checkbox-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-height: 120px;
+    overflow-y: auto;
+    padding: 10px;
+    background-color: #1f1f1f;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.checkbox-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    background-color: rgba(255,255,255,0.06);
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+}
+.checkbox-chip input { cursor: pointer; }
+
+.form-group input[type="file"] {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.upload-status {
+    display: block;
+    font-size: 12px;
+    margin-top: 6px;
+    min-height: 14px;
+}
+.upload-status.uploading { color: var(--text-secondary); }
+.upload-status.success { color: #2ecc71; }
+.upload-status.error { color: var(--primary); }
+
+textarea#movieDescription {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: #1f1f1f;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    color: var(--text-color);
+    resize: vertical;
+    font-size: 14px;
+}
+
+@media (max-width: 1100px) {
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .admin-two-col { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+    .admin-layout { flex-direction: column; }
+    .admin-sidebar { width: 100%; height: auto; position: relative; flex-direction: row; overflow-x: auto; }
+    .admin-nav { flex-direction: row; }
+    .admin-main { max-width: 100%; padding: 24px 18px; }
+    .admin-form-grid { grid-template-columns: 1fr; }
+}

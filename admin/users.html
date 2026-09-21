@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản lý người dùng - Admin MovieHub</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-layout">
+    <aside class="admin-sidebar" id="adminSidebarMount" data-active="users"></aside>
+
+    <main class="admin-main">
+        <div class="admin-guard" id="adminGuard" style="display:none;">
+            <p>Bạn không có quyền truy cập trang quản trị.</p>
+            <a href="../login.html" class="btn btn--primary">Đăng nhập bằng tài khoản Admin</a>
+        </div>
+
+        <div id="pageContent" style="display:none;">
+            <header class="admin-header">
+                <h1>Quản lý người dùng</h1>
+                <p class="admin-header__sub">Xem thông tin, đổi vai trò hoặc xóa tài khoản</p>
+            </header>
+
+            <div class="admin-toolbar">
+                <input type="text" id="searchInputAdmin" placeholder="Tìm theo username hoặc email...">
+            </div>
+
+            <div class="admin-panel admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Avatar</th><th>Username</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th>
+                            <th>Yêu thích</th><th>Bình luận</th><th>Ngày tham gia</th><th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr><td colspan="9" class="loading-text">Đang tải...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="adminPagination"></div>
+        </div>
+    </main>
+</div>
+
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+        <h3>Xóa người dùng?</h3>
+        <p>Toàn bộ bình luận, đánh giá, yêu thích và lịch sử xem của người dùng này sẽ bị xóa vĩnh viễn. Bạn có chắc chắn?</p>
+        <div class="modal-actions">
+            <button class="btn btn--ghost" id="cancelDeleteBtn">Hủy</button>
+            <button class="btn btn--primary" id="confirmDeleteBtn">Xóa</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script src="../js/admin-sidebar.js"></script>
+<script src="../js/admin-users.js"></script>
+</body>
+</html>

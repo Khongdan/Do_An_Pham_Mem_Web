@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hồ sơ của tôi - MovieHub</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <div class="navbar__left">
+            <button class="navbar__menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+            <a href="index.html" class="navbar__logo">Movie<span>Hub</span></a>
+        </div>
+        <ul class="navbar__links" id="navbarLinks">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="movies.html">Phim</a></li>
+            <li><a href="movies.html?type=series">TV Series</a></li>
+            <li><a href="favorites.html">Yêu thích</a></li>
+        </ul>
+        <div class="navbar__right">
+            <div class="navbar__search">
+                <input type="text" id="searchInput" placeholder="Tìm phim, diễn viên...">
+                <button id="searchBtn">🔍</button>
+                <div class="navbar__search-results" id="searchResults"></div>
+            </div>
+            <div class="navbar__auth" id="navbarAuth">
+                <a href="login.html" class="btn btn--outline">Đăng nhập</a>
+                <a href="register.html" class="btn btn--primary">Đăng ký</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container profile-page" id="profilePage">
+
+    <!-- Trạng thái chưa đăng nhập -->
+    <div class="profile-guard" id="profileGuard" style="display:none;">
+        <p>Bạn cần đăng nhập để xem trang hồ sơ.</p>
+        <a href="login.html" class="btn btn--primary">Đăng nhập ngay</a>
+    </div>
+
+    <!-- Nội dung hồ sơ -->
+    <div id="profileContent" style="display:none;">
+        <section class="profile-header">
+            <img id="profileAvatar" src="assets/images/avatar-default.png" alt="avatar">
+            <div class="profile-header__info">
+                <h1 id="profileUsername"></h1>
+                <p id="profileJoined" class="profile-joined"></p>
+            </div>
+            <button class="btn btn--outline" id="logoutBtn">Đăng xuất</button>
+        </section>
+
+        <section class="profile-stats">
+            <div class="stat-card">
+                <span class="stat-card__value" id="statFavorites">0</span>
+                <span class="stat-card__label">Phim yêu thích</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-card__value" id="statWatched">0</span>
+                <span class="stat-card__label">Phim đã xem</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-card__value" id="statRatings">0</span>
+                <span class="stat-card__label">Đã đánh giá</span>
+            </div>
+        </section>
+
+        <section class="profile-edit">
+            <h2>Chỉnh sửa hồ sơ</h2>
+            <form id="profileForm">
+                <div class="form-group">
+                    <label for="profileEmail">Email</label>
+                    <input type="email" id="profileEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="profileAvatarUrl">Đường dẫn Avatar (URL)</label>
+                    <input type="text" id="profileAvatarUrl" placeholder="assets/images/avatar-default.png">
+                </div>
+                <p class="form-error" id="profileFormError"></p>
+                <button type="submit" class="btn btn--primary">Lưu thay đổi</button>
+            </form>
+        </section>
+
+        <section class="profile-shortcuts">
+            <a href="favorites.html" class="shortcut-card">
+                <h3>&#9829; Phim yêu thích</h3>
+                <p>Xem danh sách phim bạn đã lưu</p>
+            </a>
+            <a href="history.html" class="shortcut-card">
+                <h3>&#128337; Lịch sử xem</h3>
+                <p>Xem lại các phim bạn đã xem gần đây</p>
+            </a>
+        </section>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <p class="footer__copy">&copy; 2026 MovieHub. Đồ án sinh viên - không dùng cho mục đích thương mại.</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

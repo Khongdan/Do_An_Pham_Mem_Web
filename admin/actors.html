@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản lý diễn viên - Admin MovieHub</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-layout">
+    <aside class="admin-sidebar" id="adminSidebarMount" data-active="actors"></aside>
+
+    <main class="admin-main">
+        <div class="admin-guard" id="adminGuard" style="display:none;">
+            <p>Bạn không có quyền truy cập trang quản trị.</p>
+            <a href="../login.html" class="btn btn--primary">Đăng nhập bằng tài khoản Admin</a>
+        </div>
+
+        <div id="pageContent" style="display:none;">
+            <header class="admin-header">
+                <h1>Quản lý diễn viên</h1>
+                <p class="admin-header__sub">Thêm, sửa, xóa diễn viên</p>
+            </header>
+
+            <div class="admin-toolbar">
+                <input type="text" id="searchInputAdmin" placeholder="Tìm diễn viên...">
+                <button class="btn btn--primary" id="addBtn">+ Thêm diễn viên</button>
+            </div>
+
+            <div class="admin-panel admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr><th>Ảnh</th><th>Tên diễn viên</th><th>Số phim</th><th>Hành động</th></tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr><td colspan="4" class="loading-text">Đang tải...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="modal-overlay" id="formModal">
+    <div class="modal-box">
+        <h3 id="formModalTitle">Thêm diễn viên</h3>
+        <form id="itemForm">
+            <input type="hidden" id="itemId">
+            <div class="form-group">
+                <label for="itemName">Tên diễn viên *</label>
+                <input type="text" id="itemName" required>
+            </div>
+            <div class="form-group">
+                <label for="itemPhoto">Ảnh (URL)</label>
+                <input type="text" id="itemPhoto" placeholder="assets/images/people/actor-1.jpg">
+                <input type="file" id="itemPhotoFile" accept=".jpg,.jpeg,.png,.webp">
+                <span class="upload-status" id="itemPhotoStatus"></span>
+            </div>
+            <p class="form-error" id="formError"></p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn--ghost" id="cancelFormBtn">Hủy</button>
+                <button type="submit" class="btn btn--primary">Lưu</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+        <h3>Xóa diễn viên?</h3>
+        <p>Diễn viên sẽ bị gỡ khỏi tất cả các phim đang gắn với họ. Bạn có chắc chắn?</p>
+        <div class="modal-actions">
+            <button class="btn btn--ghost" id="cancelDeleteBtn">Hủy</button>
+            <button class="btn btn--primary" id="confirmDeleteBtn">Xóa</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script src="../js/admin-sidebar.js"></script>
+<script src="../js/admin-actors.js"></script>
+</body>
+</html>

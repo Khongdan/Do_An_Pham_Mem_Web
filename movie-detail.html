@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chi tiết phim - MovieHub</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/detail.css">
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <div class="navbar__left">
+            <button class="navbar__menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+            <a href="index.html" class="navbar__logo">Movie<span>Hub</span></a>
+        </div>
+        <ul class="navbar__links" id="navbarLinks">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="movies.html">Phim</a></li>
+            <li><a href="movies.html?type=series">TV Series</a></li>
+            <li><a href="favorites.html">Yêu thích</a></li>
+        </ul>
+        <div class="navbar__right">
+            <div class="navbar__search">
+                <input type="text" id="searchInput" placeholder="Tìm phim, diễn viên...">
+                <button id="searchBtn">🔍</button>
+                <div class="navbar__search-results" id="searchResults"></div>
+            </div>
+            <div class="navbar__auth" id="navbarAuth">
+                <a href="login.html" class="btn btn--outline">Đăng nhập</a>
+                <a href="register.html" class="btn btn--primary">Đăng ký</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="detailContent">
+    <p class="loading-text" style="padding:60px; text-align:center;">Đang tải thông tin phim...</p>
+</main>
+
+<!-- Template ẩn - detail.js sẽ dùng để render, không hard-code dữ liệu vào HTML -->
+<template id="detailTemplate">
+    <section class="detail-banner">
+        <div class="detail-banner__bg" id="detailBannerBg"></div>
+        <div class="container detail-banner__content">
+            <img class="detail-poster" id="detailPoster" alt="poster">
+            <div class="detail-info">
+                <h1 id="detailTitle"></h1>
+                <p class="detail-original-title" id="detailOriginalTitle"></p>
+
+                <div class="detail-meta" id="detailMeta"></div>
+
+                <div class="detail-rating">
+                    <div class="star-rating" id="starRating">
+                        <span data-star="1">★</span><span data-star="2">★</span><span data-star="3">★</span>
+                        <span data-star="4">★</span><span data-star="5">★</span>
+                    </div>
+                    <span id="ratingText"></span>
+                </div>
+
+                <p class="detail-desc" id="detailDesc"></p>
+
+                <div class="detail-crew">
+                    <p><strong>Đạo diễn:</strong> <span id="detailDirector"></span></p>
+                    <p><strong>Diễn viên:</strong> <span id="detailActors"></span></p>
+                    <p><strong>Thể loại:</strong> <span id="detailGenres"></span></p>
+                </div>
+
+                <div class="detail-actions">
+                    <a href="#" id="watchBtn" class="btn btn--primary btn--lg">&#9658; Xem phim</a>
+                    <button id="favoriteBtn" class="btn btn--outline btn--lg">&#9825; Yêu thích</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container detail-body">
+        <section class="detail-trailer" id="trailerSection">
+            <h2>Trailer</h2>
+            <div class="trailer-wrap">
+                <iframe id="trailerFrame" src="" title="Trailer" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section class="comment-section">
+            <h2>Bình luận (<span id="commentCount">0</span>)</h2>
+            <div class="comment-form">
+                <textarea id="commentInput" placeholder="Viết bình luận của bạn..." rows="3"></textarea>
+                <button id="submitCommentBtn" class="btn btn--primary">Gửi bình luận</button>
+                <p class="form-error" id="commentError"></p>
+            </div>
+            <div class="comment-list" id="commentList"></div>
+        </section>
+
+        <section class="related-section">
+            <h2>Phim liên quan</h2>
+            <div class="movie-grid" id="relatedGrid"></div>
+        </section>
+    </div>
+</template>
+
+<!-- Modal xác nhận xóa bình luận -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+        <h3>Xóa bình luận?</h3>
+        <p>Bạn có chắc chắn muốn xóa bình luận này không? Hành động này không thể hoàn tác.</p>
+        <div class="modal-actions">
+            <button class="btn btn--ghost" id="cancelDeleteBtn">Hủy</button>
+            <button class="btn btn--primary" id="confirmDeleteBtn">Xóa</button>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <p class="footer__copy">&copy; 2026 MovieHub. Đồ án sinh viên - không dùng cho mục đích thương mại.</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/detail.js"></script>
+</body>
+</html>

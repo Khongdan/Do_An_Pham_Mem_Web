@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - MovieHub</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-layout">
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="admin-sidebar">
+        <a href="../index.html" class="navbar__logo admin-logo">Movie<span>Hub</span></a>
+        <p class="admin-sidebar__tag">ADMIN PANEL</p>
+        <nav class="admin-nav">
+            <a href="index.html" class="active">📊 Dashboard</a>
+            <a href="movies.html">🎬 Quản lý phim</a>
+            <a href="genres.html">🏷️ Thể loại</a>
+            <a href="actors.html">🎭 Diễn viên</a>
+            <a href="directors.html">🎥 Đạo diễn</a>
+            <a href="episodes.html">📺 Tập phim</a>
+            <a href="users.html">👤 Người dùng</a>
+            <a href="comments.html">💬 Bình luận</a>
+        </nav>
+        <button class="btn btn--outline btn--block" id="adminLogoutBtn">Đăng xuất</button>
+    </aside>
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <main class="admin-main">
+        <div class="admin-guard" id="adminGuard" style="display:none;">
+            <p>Bạn không có quyền truy cập trang quản trị.</p>
+            <a href="../login.html" class="btn btn--primary">Đăng nhập bằng tài khoản Admin</a>
+        </div>
+
+        <div id="dashboardContent" style="display:none;">
+            <header class="admin-header">
+                <h1>Dashboard</h1>
+                <p class="admin-header__sub">Tổng quan hoạt động của MovieHub</p>
+            </header>
+
+            <!-- ===================== SỐ LIỆU TỔNG QUAN ===================== -->
+            <section class="stat-grid">
+                <div class="admin-stat-card">
+                    <span class="admin-stat-card__icon">🎬</span>
+                    <div>
+                        <span class="admin-stat-card__value" id="totalMovies">0</span>
+                        <span class="admin-stat-card__label">Tổng phim</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card">
+                    <span class="admin-stat-card__icon">👤</span>
+                    <div>
+                        <span class="admin-stat-card__value" id="totalUsers">0</span>
+                        <span class="admin-stat-card__label">Tổng user</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card">
+                    <span class="admin-stat-card__icon">👁️</span>
+                    <div>
+                        <span class="admin-stat-card__value" id="totalViews">0</span>
+                        <span class="admin-stat-card__label">Tổng lượt xem</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card">
+                    <span class="admin-stat-card__icon">💬</span>
+                    <div>
+                        <span class="admin-stat-card__value" id="totalComments">0</span>
+                        <span class="admin-stat-card__label">Tổng comment</span>
+                    </div>
+                </div>
+                <div class="admin-stat-card">
+                    <span class="admin-stat-card__icon">⭐</span>
+                    <div>
+                        <span class="admin-stat-card__value" id="totalRatings">0</span>
+                        <span class="admin-stat-card__label">Tổng rating</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================== BIỂU ĐỒ TỰ XÂY (CSS bar chart) ===================== -->
+            <section class="admin-panel">
+                <h2>Phim phổ biến nhất (theo lượt xem)</h2>
+                <div class="bar-chart" id="popularChart"></div>
+            </section>
+
+            <div class="admin-two-col">
+                <section class="admin-panel">
+                    <h2>Phim mới thêm</h2>
+                    <ul class="admin-mini-list" id="newestMoviesList"></ul>
+                </section>
+
+                <section class="admin-panel">
+                    <h2>User mới đăng ký</h2>
+                    <ul class="admin-mini-list" id="newestUsersList"></ul>
+                </section>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+<script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

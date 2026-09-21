@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lịch sử xem - MovieHub</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <div class="navbar__left">
+            <button class="navbar__menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+            <a href="index.html" class="navbar__logo">Movie<span>Hub</span></a>
+        </div>
+        <ul class="navbar__links" id="navbarLinks">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="movies.html">Phim</a></li>
+            <li><a href="movies.html?type=series">TV Series</a></li>
+            <li><a href="favorites.html">Yêu thích</a></li>
+        </ul>
+        <div class="navbar__right">
+            <div class="navbar__search">
+                <input type="text" id="searchInput" placeholder="Tìm phim, diễn viên...">
+                <button id="searchBtn">🔍</button>
+                <div class="navbar__search-results" id="searchResults"></div>
+            </div>
+            <div class="navbar__auth" id="navbarAuth">
+                <a href="login.html" class="btn btn--outline">Đăng nhập</a>
+                <a href="register.html" class="btn btn--primary">Đăng ký</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container list-page">
+    <div class="list-page__header">
+        <h1>&#128337; Lịch sử xem</h1>
+        <button class="btn btn--ghost btn--sm" id="clearHistoryBtn" style="display:none;">Xóa tất cả</button>
+    </div>
+
+    <div class="profile-guard" id="historyGuard" style="display:none;">
+        <p>Bạn cần đăng nhập để xem lịch sử xem phim.</p>
+        <a href="login.html" class="btn btn--primary">Đăng nhập ngay</a>
+    </div>
+
+    <div class="history-list" id="historyList" style="display:none;"></div>
+</main>
+
+<!-- Modal xác nhận xóa toàn bộ lịch sử -->
+<div class="modal-overlay" id="clearHistoryModal">
+    <div class="modal-box">
+        <h3>Xóa toàn bộ lịch sử?</h3>
+        <p>Hành động này sẽ xóa tất cả lịch sử xem phim của bạn và không thể hoàn tác.</p>
+        <div class="modal-actions">
+            <button class="btn btn--ghost" id="cancelClearHistoryBtn">Hủy</button>
+            <button class="btn btn--primary" id="confirmClearHistoryBtn">Xóa tất cả</button>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <p class="footer__copy">&copy; 2026 MovieHub. Đồ án sinh viên - không dùng cho mục đích thương mại.</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/history.js"></script>
+</body>
+</html>

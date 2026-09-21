@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danh sách phim - MovieHub</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/movies.css">
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar" id="navbar">
+        <div class="navbar__left">
+            <button class="navbar__menu-btn" id="menuBtn" aria-label="Mở menu">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="index.html" class="navbar__logo">Movie<span>Hub</span></a>
+        </div>
+
+        <ul class="navbar__links" id="navbarLinks">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="movies.html" class="active">Phim</a></li>
+            <li><a href="movies.html?type=series">TV Series</a></li>
+            <li><a href="favorites.html">Yêu thích</a></li>
+        </ul>
+
+        <div class="navbar__right">
+            <div class="navbar__search">
+                <input type="text" id="searchInput" placeholder="Tìm phim, diễn viên...">
+                <button id="searchBtn" aria-label="Tìm kiếm">🔍</button>
+                <div class="navbar__search-results" id="searchResults"></div>
+            </div>
+            <div class="navbar__auth" id="navbarAuth">
+                <a href="login.html" class="btn btn--outline">Đăng nhập</a>
+                <a href="register.html" class="btn btn--primary">Đăng ký</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container movies-page">
+    <div class="movies-page__header">
+        <h1 id="pageTitle">Tất cả phim</h1>
+        <p id="resultCount" class="movies-page__count"></p>
+    </div>
+
+    <!-- ===================== BỘ LỌC ===================== -->
+    <div class="filter-bar">
+        <div class="filter-group filter-group--search">
+            <label for="searchKeywordInput">Từ khóa</label>
+            <input type="text" id="searchKeywordInput" placeholder="Nhập tên phim...">
+        </div>
+
+        <div class="filter-group">
+            <label for="filterGenre">Thể loại</label>
+            <select id="filterGenre">
+                <option value="">Tất cả</option>
+                <option value="Hành Động">Hành Động</option>
+                <option value="Tình Cảm">Tình Cảm</option>
+                <option value="Hài Hước">Hài Hước</option>
+                <option value="Kinh Dị">Kinh Dị</option>
+                <option value="Viễn Tưởng">Viễn Tưởng</option>
+                <option value="Hoạt Hình">Hoạt Hình</option>
+                <option value="Tâm Lý">Tâm Lý</option>
+                <option value="Phiêu Lưu">Phiêu Lưu</option>
+                <option value="Chính Kịch">Chính Kịch</option>
+                <option value="Hình Sự">Hình Sự</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="filterYear">Năm</label>
+            <select id="filterYear">
+                <option value="">Tất cả</option>
+                <option value="2024">2024</option>
+                <option value="2023">2023</option>
+                <option value="2022">2022</option>
+                <option value="2021">2021</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="filterCountry">Quốc gia</label>
+            <select id="filterCountry">
+                <option value="">Tất cả</option>
+                <option value="Việt Nam">Việt Nam</option>
+                <option value="Mỹ">Mỹ</option>
+                <option value="Hàn Quốc">Hàn Quốc</option>
+                <option value="Thái Lan">Thái Lan</option>
+                <option value="Nhật Bản">Nhật Bản</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="sortSelect">Sắp xếp</label>
+            <select id="sortSelect">
+                <option value="newest">Mới nhất</option>
+                <option value="popular">Phổ biến</option>
+                <option value="rating">Rating cao</option>
+                <option value="az">Tên A-Z</option>
+            </select>
+        </div>
+
+        <button class="btn btn--ghost" id="resetFilterBtn">Đặt lại</button>
+    </div>
+
+    <!-- ===================== DANH SÁCH PHIM ===================== -->
+    <div class="movie-grid" id="moviesGrid">
+        <p class="loading-text">Đang tải phim...</p>
+    </div>
+
+    <!-- ===================== PHÂN TRANG ===================== -->
+    <div class="pagination" id="pagination"></div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer__grid">
+        <div class="footer__col">
+            <a href="index.html" class="navbar__logo">Movie<span>Hub</span></a>
+            <p>Website xem phim demo - Đồ án môn Lập trình Web.</p>
+        </div>
+        <div class="footer__col">
+            <h4>Khám phá</h4>
+            <ul>
+                <li><a href="movies.html">Phim lẻ</a></li>
+                <li><a href="movies.html?type=series">Phim bộ</a></li>
+                <li><a href="movies.html?sort=popular">Phổ biến</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h4>Tài khoản</h4>
+            <ul>
+                <li><a href="login.html">Đăng nhập</a></li>
+                <li><a href="register.html">Đăng ký</a></li>
+                <li><a href="profile.html">Hồ sơ</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h4>Thông tin</h4>
+            <ul>
+                <li><a href="#">Về MovieHub</a></li>
+                <li><a href="#">Liên hệ</a></li>
+                <li><a href="#">Điều khoản</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer__copy">&copy; 2026 MovieHub. Đồ án sinh viên - không dùng cho mục đích thương mại.</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/movies.js"></script>
+</body>
+</html>

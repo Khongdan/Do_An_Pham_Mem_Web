@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đăng ký - MovieHub</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<div class="auth-page">
+    <div class="auth-box">
+        <a href="index.html" class="navbar__logo auth-logo">Movie<span>Hub</span></a>
+        <h1>Đăng ký</h1>
+        <p class="auth-sub">Tạo tài khoản để lưu phim yêu thích và bình luận.</p>
+
+        <form id="registerForm" novalidate>
+            <div class="form-group">
+                <label for="regUsername">Tên đăng nhập</label>
+                <input type="text" id="regUsername" name="username" autocomplete="username" required>
+                <p class="form-error" id="regUsernameError"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="regEmail">Email</label>
+                <input type="email" id="regEmail" name="email" autocomplete="email" required>
+                <p class="form-error" id="regEmailError"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="regPassword">Mật khẩu</label>
+                <input type="password" id="regPassword" name="password" autocomplete="new-password" required>
+                <p class="form-error" id="regPasswordError"></p>
+            </div>
+
+            <div class="form-group">
+                <label for="regConfirmPassword">Xác nhận mật khẩu</label>
+                <input type="password" id="regConfirmPassword" name="confirmPassword" autocomplete="new-password" required>
+                <p class="form-error" id="regConfirmError"></p>
+            </div>
+
+            <p class="form-error" id="registerError"></p>
+
+            <button type="submit" class="btn btn--primary btn--block" id="registerSubmitBtn">Đăng ký</button>
+        </form>
+
+        <p class="auth-switch">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+    </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

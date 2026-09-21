@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phim yêu thích - MovieHub</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <div class="navbar__left">
+            <button class="navbar__menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+            <a href="index.html" class="navbar__logo">Movie<span>Hub</span></a>
+        </div>
+        <ul class="navbar__links" id="navbarLinks">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="movies.html">Phim</a></li>
+            <li><a href="movies.html?type=series">TV Series</a></li>
+            <li><a href="favorites.html" class="active">Yêu thích</a></li>
+        </ul>
+        <div class="navbar__right">
+            <div class="navbar__search">
+                <input type="text" id="searchInput" placeholder="Tìm phim, diễn viên...">
+                <button id="searchBtn">🔍</button>
+                <div class="navbar__search-results" id="searchResults"></div>
+            </div>
+            <div class="navbar__auth" id="navbarAuth">
+                <a href="login.html" class="btn btn--outline">Đăng nhập</a>
+                <a href="register.html" class="btn btn--primary">Đăng ký</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="container list-page">
+    <div class="list-page__header">
+        <h1>&#9829; Phim yêu thích</h1>
+        <p class="movies-page__count" id="favoriteCount"></p>
+    </div>
+
+    <div class="profile-guard" id="favoriteGuard" style="display:none;">
+        <p>Bạn cần đăng nhập để xem danh sách yêu thích.</p>
+        <a href="login.html" class="btn btn--primary">Đăng nhập ngay</a>
+    </div>
+
+    <div class="movie-grid" id="favoritesGrid" style="display:none;"></div>
+</main>
+
+<footer class="site-footer">
+    <p class="footer__copy">&copy; 2026 MovieHub. Đồ án sinh viên - không dùng cho mục đích thương mại.</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/favorites.js"></script>
+</body>
+</html>

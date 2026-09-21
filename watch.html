@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đang xem - MovieHub</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/navbar.css">
+<link rel="stylesheet" href="css/watch.css">
+</head>
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <div class="navbar__left">
+            <button class="navbar__menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+            <a href="index.html" class="navbar__logo">Movie<span>Hub</span></a>
+        </div>
+        <ul class="navbar__links" id="navbarLinks">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="movies.html">Phim</a></li>
+            <li><a href="movies.html?type=series">TV Series</a></li>
+            <li><a href="favorites.html">Yêu thích</a></li>
+        </ul>
+        <div class="navbar__right">
+            <div class="navbar__search">
+                <input type="text" id="searchInput" placeholder="Tìm phim, diễn viên...">
+                <button id="searchBtn">🔍</button>
+                <div class="navbar__search-results" id="searchResults"></div>
+            </div>
+            <div class="navbar__auth" id="navbarAuth">
+                <a href="login.html" class="btn btn--outline">Đăng nhập</a>
+                <a href="register.html" class="btn btn--primary">Đăng ký</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main class="watch-page">
+    <div class="watch-player-section">
+        <div class="video-wrap">
+            <video id="videoPlayer" controls preload="metadata">
+                Trình duyệt của bạn không hỗ trợ thẻ video.
+            </video>
+        </div>
+
+        <div class="container watch-info">
+            <h1 id="watchTitle">Đang tải...</h1>
+            <div class="episode-nav" id="episodeNav" style="display:none;">
+                <button id="prevEpisodeBtn" class="btn btn--outline btn--sm">&#10094; Tập trước</button>
+                <span id="currentEpisodeLabel"></span>
+                <button id="nextEpisodeBtn" class="btn btn--outline btn--sm">Tập tiếp &#10095;</button>
+            </div>
+            <p id="watchDesc" class="watch-desc"></p>
+            <a href="#" id="backToDetailBtn" class="btn btn--ghost btn--sm">&#8592; Thông tin phim</a>
+        </div>
+    </div>
+
+    <div class="container watch-body">
+        <section class="episode-list-section" id="episodeListSection" style="display:none;">
+            <h2>Danh sách tập</h2>
+            <div class="episode-grid" id="episodeGrid"></div>
+        </section>
+
+        <section class="related-section">
+            <h2>Phim liên quan</h2>
+            <div class="movie-grid" id="watchRelatedGrid">
+                <p class="loading-text">Đang tải...</p>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <p class="footer__copy">&copy; 2026 MovieHub. Đồ án sinh viên - không dùng cho mục đích thương mại.</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/watch.js"></script>
+</body>
+</html>
