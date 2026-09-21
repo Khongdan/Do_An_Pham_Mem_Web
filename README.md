@@ -1,6 +1,6 @@
 # MOVIEHUB – Website xem phim (Đồ án Lập trình Web)
 
-Website xem phim demo xây dựng bằng **HTML5 thuần + CSS3 thuần + JavaScript thuần + PHP thuần + Microsoft SQL Server**. Không dùng framework, không dùng jQuery/Bootstrap/Tailwind.
+Website xem phim demo xây dựng bằng **HTML5 thuần + CSS3+ JavaScript + PHP+ Microsoft SQL Server**.
 
 ---
 
