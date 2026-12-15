@@ -190,10 +190,3 @@ Cột `video_url` (bảng Movies) cần thiết cho tính năng này. Chạy fil
 `database/migration-add-columns.sql` trong SSMS để thêm cột mà không mất dữ liệu cũ.
 
 ---
-
-## 7. GỢI Ý MỞ RỘNG (nếu còn thời gian)
-
-- Thêm chức năng upload ảnh thật (hiện tại poster/banner là đường dẫn text, admin phải tự đặt ảnh vào `assets/images/`).
-- Thêm phân trang cho bảng Admin Users/Comments đẹp hơn (đã có sẵn logic, chỉ cần style thêm).
-- Thêm xác thực email khi đăng ký (gửi mail xác nhận).
-- Thêm chức năng "quên mật khẩu".
